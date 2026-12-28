@@ -1,0 +1,22 @@
+CARA MENGAMBIL FOTO DAUN CABAI UNTUK UJI
+
+Targetnya 30 daun sehat dan 30 daun sakit dari kebun yang sama.
+
+1. Satu daun, satu foto. Jangan memotret daun yang sama berkali-kali.
+2. Petik daunnya, taruh di atas kertas putih, foto dari atas. Daun mengisi sekitar dua pertiga foto dan ada di tengah.
+3. Sehat dan sakit difoto di kertas, tempat, dan cahaya yang SAMA, bergantian (sehat, sakit, sehat, sakit).
+   Kalau sehat difoto di kebun dan sakit di meja, angkanya tidak berlaku.
+4. Ambil dari beberapa tanaman, bukan satu tanaman saja.
+5. Jangan pilih yang gejalanya paling jelas. Ambil juga yang ringan.
+6. Tentukan jenisnya SEBELUM melihat jawaban model. Kalau ragu, tanya petaninya. Kalau tetap ragu, jangan dipakai.
+
+GEJALA
+  sehat      hijau rata, tidak ada bercak, tidak menggulung
+  bercak     bintik atau bercak cokelat/kelabu
+  keriting   tepi menggulung, daun mengerut atau mengecil
+  menguning  daun atau sela tulang daun menguning
+  putih      lapisan tepung putih
+
+CARA MENILAI
+  Masukkan foto ke foto\kebun-1\<gejala>, lalu klik dua kali "Nilai Foto.bat".
+  Kebun lain: salin folder kebun-1 menjadi kebun-2, dan seterusnya.

@@ -1,0 +1,61 @@
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Handjet;src:url(fonts/handjet.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--paper:#f8fbee;--card:#fff;--edge:#14261c;--action:#c3201b;--ink:#14261c;--muted:#35473c;--line:#14261c38;--chili:#a81812;--px:4px;--pixel:Handjet,"Schibsted Grotesk",sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0f231d;--card:#1b3a30;--edge:#050d0a;--ink:#f0f6e6;--muted:#bdcdc2;--line:#ffffff30;--chili:#ff8d74}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Schibsted Grotesk",Arial,sans-serif}
+main{width:min(100% - 2*clamp(1.25rem,5vw,5rem),1120px);margin-inline:auto;padding-block:clamp(2rem,5vw,4rem)}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--pixel);font-weight:700;line-height:1;text-wrap:balance}
+h1{font-size:clamp(2.75rem,6vw,4.5rem)}
+h2{font-size:clamp(2rem,3.4vw,2.75rem)}
+h3{font-size:1.5rem}
+header p{margin-top:1rem;max-width:62ch;color:var(--muted)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible,.tombol:focus-within{outline:3px solid var(--chili);outline-offset:4px}
+.kerja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);margin-top:2.5rem;align-items:start}
+.bingkai{position:relative;aspect-ratio:1;background:var(--card);border:var(--px) solid var(--edge);overflow:hidden}
+.bingkai.seret{border-color:var(--action)}
+.bingkai canvas{position:absolute;inset:0;width:100%;height:100%}
+#peta{image-rendering:pixelated;opacity:0;transition:opacity .2s}
+#peta.nyala{opacity:1}
+#ajakan{position:absolute;inset:0;display:grid;place-items:center;padding:2rem;text-align:center;color:var(--muted)}
+.aksi{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem;align-items:center}
+.tombol{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:.25rem 1.25rem;border:var(--px) solid var(--edge);background:var(--card);font:700 1.375rem/1 var(--pixel);color:inherit;cursor:pointer}
+.tombol:disabled{opacity:.6;cursor:default}
+.tombol.utama{background:var(--action);color:#fff}
+.tombol:active{transform:translateY(2px)}
+.tombol input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}
+.hp{display:none}
+@media (pointer:coarse){.hp{display:inline-flex}}
+#ketpeta{width:100%;color:var(--muted)}
+.lead{margin-top:1rem;max-width:66ch}
+footer p+p{margin-top:.75rem}
+#hasil{min-height:9.5rem}
+#ket{margin-top:.75rem;color:var(--muted);max-width:52ch}
+progress{width:100%;height:16px;margin-bottom:1rem;accent-color:var(--action)}
+#skor{display:grid;gap:.85rem;margin-bottom:.5rem}
+#skor div{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem}
+#skor dd{font-variant-numeric:tabular-nums}
+#skor .bar{grid-column:1/-1;height:12px;background:var(--line)}
+#skor .bar i{display:block;height:100%;background:var(--muted);transform-origin:left;transition:transform .35s steps(12)}
+#skor .juara{font-weight:700}
+#skor .juara i{background:var(--action)}
+.contoh{margin-top:2rem}
+#contoh{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-block:.75rem}
+#contoh button{display:flex;flex-direction:column;padding:0;border:var(--px) solid var(--edge);background:var(--card);color:inherit;font:600 .875rem/1.25 "Schibsted Grotesk",Arial,sans-serif;cursor:pointer}
+#contoh button[aria-pressed=true]{border-color:var(--action)}
+#contoh img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#contoh span{flex:1;align-self:stretch;display:grid;place-items:center;padding:.4rem .25rem}
+.contoh p,footer{font-size:.9375rem;color:var(--muted)}
+.jujur{margin-top:clamp(3rem,7vw,5rem);padding-top:2rem;border-top:var(--px) solid var(--edge)}
+.tabel{overflow-x:auto;margin-block:1.25rem}
+table{border-collapse:collapse;width:100%;max-width:680px}
+th,td{text-align:left;padding:.6rem 1rem .6rem 0;border-bottom:1px solid var(--line)}
+th:last-child,td:last-child{text-align:right;padding-right:0}
+.jujur ul{padding-left:1.2rem;display:grid;gap:.5rem;max-width:70ch}
+footer{margin-top:3rem}
+@media (max-width:800px){.kerja{grid-template-columns:minmax(0,1fr)}#hasil{min-height:0;margin-bottom:1.25rem}}
+@media (max-width:480px){#contoh{grid-template-columns:repeat(3,1fr)}.tombol{flex:1;justify-content:center}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

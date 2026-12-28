@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tebak Penyakit Daun Cabai</title>
+<meta name="description" content="Pilih foto daun cabai dan lihat tebakan model beserta bagian daun yang dilihatnya. Foto diproses di perangkatmu.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tebak penyakit daun cabai</h1>
+    <p>Model ini mencari empat gejala: bercak, keriting, menguning, dan lapisan putih. Fotomu diproses di perangkat ini dan tidak dikirim ke mana pun.</p>
+  </header>
+
+  <section class="kerja" aria-label="Pemeriksaan daun">
+    <div class="kiri">
+      <div class="bingkai" id="bingkai">
+        <canvas id="foto" width="560" height="560" role="img" aria-label="Belum ada foto"></canvas>
+        <canvas id="peta" width="7" height="7" aria-hidden="true"></canvas>
+        <p id="ajakan">Seret foto ke sini, atau pilih salah satu contoh.</p>
+      </div>
+      <div class="aksi">
+        <label class="tombol utama"><input type="file" id="berkas" accept="image/*">Pilih foto daun</label>
+        <label class="tombol hp"><input type="file" id="kamera" accept="image/*" capture="environment">Buka kamera</label>
+        <button type="button" class="tombol" id="cari" hidden>Cari bagian yang berpengaruh</button>
+        <p id="ketpeta" aria-live="polite" hidden></p>
+      </div>
+    </div>
+
+    <div class="kanan">
+      <div id="hasil" aria-live="polite">
+        <h2 id="judul">Pilih foto untuk mulai</h2>
+        <p id="ket">Foto satu daun dari dekat, dengan cahaya cukup. Saat pertama dipakai, model sekitar 38 MB akan diunduh.</p>
+      </div>
+      <progress id="muat" max="1" value="0" aria-label="Mengunduh model" hidden></progress>
+      <dl id="skor" hidden></dl>
+      <div class="contoh">
+        <h3>Coba dengan contoh</h3>
+        <div id="contoh"></div>
+        <p>Kelima foto ini termasuk data latih, jadi wajar kalau tebakannya benar. Fotomu sendiri adalah ujian yang sebenarnya.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="jujur">
+    <h2>Seberapa bisa dipercaya?</h2>
+    <p class="lead">Model diuji dengan foto dari sumber yang tidak pernah dilihatnya saat belajar. Demo hanya menjawab kalau keyakinannya 85% ke atas, yaitu pada sekitar 75% foto. Dari jawaban itu, rata-rata 85% benar.</p>
+    <div class="tabel"><table>
+      <thead><tr><th scope="col">Sumber foto yang belum pernah dilihat</th><th scope="col">Benar saat menjawab</th></tr></thead>
+      <tbody>
+        <tr><td>Kebun, kumpulan WaruniSHA</td><td>94%</td></tr>
+        <tr><td>Kumpulan foto dari web</td><td>91%</td></tr>
+        <tr><td>Kebun di India</td><td>89%</td></tr>
+        <tr><td>Daun beralas putih dari Ponorogo</td><td>85%</td></tr>
+        <tr><td>Kebun di Kupang</td><td>80%</td></tr>
+        <tr><td>Foto daun jarak dekat dari India (COLD)</td><td>73%</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>Model menilai gejala, bukan penyebabnya. Daun menguning bisa karena kurang hara atau virus, dan bercak bisa karena jamur atau bakteri.</li>
+      <li>Antraknosa masuk ke kelompok bercak, karena fotonya belum cukup untuk membedakannya.</li>
+      <li>Daun sehat yang bergelombang bisa dikira keriting. Di foto Kupang, 45% daun sehat dikira bergejala.</li>
+      <li>Penyakit atau hama di luar empat gejala ini bisa ditebak keliru, bahkan dengan yakin.</li>
+      <li>Foto satu tanaman utuh sering salah. Pakai foto satu daun dari dekat.</li>
+      <li>Hasilnya bukan diagnosis. Tanyakan ke penyuluh pertanian sebelum menyemprot atau mencabut tanaman.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Foto contoh diperkecil dari <a href="https://data.mendeley.com/datasets/wzc6r6w5w5/3">Chili Leaf Disease Dataset</a> dan <a href="https://data.mendeley.com/datasets/tf9dtfz9m6/2">chilli dataset</a> (keduanya CC BY 4.0).</p>
+    <p>Data latih lain: <a href="https://data.mendeley.com/datasets/ymt8k9bjkn/3">Krishna River Basin</a> (CC BY 4.0), <a href="https://www.kaggle.com/datasets/arniyusfin/chili-leaf-disease-image-dataset">Kupang</a> (CC BY-SA 4.0), <a href="https://doi.org/10.6084/M9.FIGSHARE.32820110">Coimbatore</a> (CC BY 4.0), <a href="https://www.kaggle.com/datasets/crewsat/chili-leaf-disease-image-dataset">kumpulan web 2019</a> (CC BY 4.0), <a href="https://www.kaggle.com/datasets/abdulrosyidkun/chili-leaf-disease-ponorogo-east-java">Ponorogo</a> (MIT), <a href="https://www.kaggle.com/datasets/redhodev/dataset-daun-cabai-keriting-semoga-bermanfaat">daun keriting</a> (ODbL), <a href="https://huggingface.co/datasets/WaruniSHA/chilli-diseases">WaruniSHA</a>, <a href="https://www.kaggle.com/datasets/dhenyd/chili-plant-disease">Chili Plant Disease</a>, <a href="https://www.kaggle.com/datasets/silviarahma2702/chilli-leaf-healthy-vs-yellow">daun kuning</a>, dan <a href="https://www.kaggle.com/datasets/rafli1104/cabaidata">CabaiData</a>. Model dasar: DINOv2 (Apache 2.0).</p>
+  </footer>
+</main>
+<script src="ort/ort.wasm.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
